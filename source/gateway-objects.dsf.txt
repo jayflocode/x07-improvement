@@ -1,0 +1,31 @@
+I
+800 written by DSFTool 2.4.0-b1
+DSF2TEXT
+
+
+# pool  0: p=3 s=    5  0.03125 -81.62500  0.03125 27.87500  360.00000 0.00000
+# pool  1: # obj_pools found: 1
+
+DIVISIONS 32
+HEIGHTS 0.03125 -1.0  # max encodeable 2046.96875
+PROPERTY sim/west -82
+PROPERTY sim/east -81
+PROPERTY sim/north 28
+PROPERTY sim/south 27
+PROPERTY sim/planet earth
+PROPERTY sim/creation_agent WorldEditor1.7.21r1
+PROPERTY laminar/internal_revision 0
+PROPERTY sim/overlay 1
+PROPERTY sim/filter/aptid X07
+PROPERTY sim/require_agpoint 1/0
+PROPERTY sim/require_object 1/0
+OBJECT_DEF lib/airport/Common_Elements/Fueling_Stations/2_horiz_tanks.agp
+OBJECT_DEF lib/airport/Common_Elements/Hangars/Long_Row_Green.agp
+OBJECT_DEF lib/airport/Common_Elements/Hangars/FBO_Modern1.agp
+FILTER 0
+OBJECT 0 -81.619114786 27.895598726 149.855802
+OBJECT 0 -81.619034676 27.895639734 149.855802
+OBJECT 1 -81.620854791 27.898832208 167.588006
+OBJECT 1 -81.621057927 27.899706741 167.588006
+OBJECT 2 -81.619215877 27.895891985 58.475624
+# Result code: 0

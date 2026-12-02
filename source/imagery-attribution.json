@@ -1,0 +1,53 @@
+{
+  "checked_date": "2026-12-02",
+  "endpoint": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+  "results": [
+    {
+      "layerId": 0,
+      "layerName": "World Imagery",
+      "displayFieldName": "SOURCE_INFO",
+      "value": "Vivid Advanced",
+      "attributes": {
+        "OBJECTID": "1029313",
+        "Shape": "Polygon",
+        "DATE (YYYYMMDD)": "20260120",
+        "RESOLUTION (M)": "0.34",
+        "ACCURACY (M)": "8.47",
+        "DESCRIPTION": "LG01",
+        "SOURCE_INFO": "Vivid Advanced",
+        "SOURCE": "Vantor",
+        "SRC_DATE2": "1/20/2026",
+        "MinMapLevel": "12",
+        "MaxMapLevel": "19",
+        "DrawOrder": "80",
+        "BlockName": "DYNAMIC_ESRI_Lakeland_26Q1",
+        "ReleaseName": "Raster Basemaps 2026.R06"
+      }
+    },
+    {
+      "layerId": 8,
+      "layerName": "15cm Resolution Metadata",
+      "displayFieldName": "NICE_NAME",
+      "value": "Polk County2023",
+      "attributes": {
+        "OBJECTID": "1496588",
+        "Shape": "Polygon",
+        "SRC_DATE": "20230115",
+        "SRC_RES": "0.1524",
+        "SRC_ACC": "0.23",
+        "SAMP_RES": "0.1524",
+        "SRC_DESC": "Polk County Orthos",
+        "MinMapLevel": "20",
+        "MaxMapLevel": "20",
+        "NICE_NAME": "Polk County2023",
+        "DrawOrder": "100",
+        "SRC_DATE2": "1/15/2023",
+        "NICE_DESC": "State of Florida",
+        "Shape_Length": "442456.150866",
+        "Shape_Area": "6700070693.5",
+        "BlockName": "Polk_County-FL-USA-15-CMP-20240208",
+        "ReleaseName": "Maps 2024.R05"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "geometry_passed": true,
+  "guides_contained_on_pavement": true,
+  "holding_bar_orientation_passed": true,
+  "holding_positions": 10,
+  "runway_lead_off_curves": 16,
+  "lights": 170,
+  "parking_starts": 12,
+  "minimum_fixture_pair_spacing_m": 9.878,
+  "minimum_pavement_light_clearance_m": 1.715,
+  "lower_overlay_exclusion_covers_airport": true,
+  "recent_imagery_capture": "2026-01-20"
+}

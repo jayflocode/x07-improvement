@@ -1,0 +1,55 @@
+{
+  "runways": [
+    {
+      "ends": "06/24",
+      "length_m": 1646.76,
+      "width_m": 30.48
+    },
+    {
+      "ends": "17/35",
+      "length_m": 1181.45,
+      "width_m": 22.86
+    }
+  ],
+  "taxiway_widths_ft": {
+    "A": 35.0,
+    "B": 35.0,
+    "A midfield connector": 35.0,
+    "B north hangar access": 25.0,
+    "B hangar access 2": 25.0,
+    "B hangar access 3": 25.0,
+    "B apron access": 35.0,
+    "B4": 49.5,
+    "Terminal apron access": 25.0,
+    "East hangar apron access": 25.0,
+    "East tie-down apron access": 35.0
+  },
+  "parking_positions": 12,
+  "holding_position_markings": 10,
+  "version": "0.2.0",
+  "runway_exit_guides": 16,
+  "holding_signs": 10,
+  "fixture_audit": {
+    "count": 170,
+    "minimum_pavement_clearance_m": 1.715,
+    "straight_target_spacing_m": 30,
+    "curve_target_spacing_m": 10,
+    "minimum_pair_spacing_m": 7.5,
+    "nominal_edge_setback_m": 2.0
+  },
+  "runway_connection_branches": 10,
+  "missing_connections": 0,
+  "pavement_valid": true,
+  "pavement_components": 1,
+  "edge_light_setback_m": 2.0,
+  "edge_lights_exclude_aprons_and_parking": true,
+  "runtime_verified": false,
+  "lower_overlay_exclusions": [
+    "objects",
+    "lines",
+    "polygons",
+    "strings"
+  ],
+  "source": "Gateway #66839, FAA NASR 2026-11-26, Esri World Imagery and 2023 airport plan",
+  "limits": "Aerial digitization, not a surveyed replica. Existing hangar/FBO object placements preserved. No real-world navigation use."
+}
