@@ -7,16 +7,24 @@ def unit(v):
     n=math.hypot(*v)
     return (v[0]/n,v[1]/n)
 
-def transitions(paths, runways):
+def transitions(paths, runways, additional_routes=()):
     """Enumerate each actual route/runway encounter and each paved branch."""
     encounters=[]; seen=[]
     for name,line,width in paths:
-        if name not in ('A','B','A midfield connector','B4'):
+        if name not in {'A','B','A midfield connector','B4',*additional_routes}:
             continue
         for a,b,runway,rwidth in runways:
             cross=line.intersection(runway)
             hits=list(cross.geoms) if hasattr(cross,'geoms') else [cross]
             hits=[h for h in hits if h.geom_type=='Point']
+            # Projected endpoint joins can differ from the axis by floating-point
+            # roundoff. Check both ends even when another crossing was found;
+            # otherwise the second runway-end entry can silently disappear.
+            for endpoint in (line.coords[0],line.coords[-1]):
+                p=Point(endpoint)
+                if p.distance(runway)<.01:
+                    hit=nearest_points(runway,p)[0]
+                    if not any(hit.distance(old)<.1 for old in hits):hits.append(hit)
             if not hits and line.distance(runway)<1.2:
                 hits=[nearest_points(runway,line)[0]]
             for hit in hits:

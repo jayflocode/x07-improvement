@@ -1,0 +1,1596 @@
+{
+  "airport": "X07",
+  "section": "Main east tie-down apron",
+  "date_traced": "2026-12-04",
+  "source": "Google Earth Pro fixed overhead reference with native KML controls",
+  "reference_image": "X07-east-apron-fixed-reference.png",
+  "reference_capture_date": null,
+  "corroborating_imagery_dates": [
+    "2024-12-31",
+    "2025-11-12"
+  ],
+  "coordinate_order": "longitude, latitude",
+  "coordinate_system": "WGS84 geographic",
+  "registration": {
+    "reference": "X07-east-apron-fixed-reference.png",
+    "pixels": [
+      [
+        1385,
+        109
+      ],
+      [
+        1779,
+        749
+      ],
+      [
+        1294,
+        1038
+      ],
+      [
+        789,
+        477
+      ],
+      [
+        1047,
+        531
+      ],
+      [
+        1237,
+        855
+      ],
+      [
+        1597,
+        780
+      ]
+    ],
+    "coordinates_lon_lat": [
+      [
+        -81.61690927604468,
+        27.89751780097422
+      ],
+      [
+        -81.6163765922727,
+        27.89675412120782
+      ],
+      [
+        -81.61703237759951,
+        27.89640844595822
+      ],
+      [
+        -81.61771457104379,
+        27.89707854265245
+      ],
+      [
+        -81.61736660718125,
+        27.89701439919471
+      ],
+      [
+        -81.61710904736061,
+        27.89662758995148
+      ],
+      [
+        -81.61662265152084,
+        27.89671671427728
+      ]
+    ],
+    "origin_lon_lat": [
+      -81.61701873186048,
+      27.89687394488803
+    ],
+    "degree_scale_m": [
+      98383.18178752162,
+      111319.490793
+    ],
+    "pixel_to_local_m": [
+      [
+        0.13296416955123486,
+        3.6282814541155095e-05
+      ],
+      [
+        -9.133161499702353e-06,
+        -0.13292198810122619
+      ],
+      [
+        -173.37459037787644,
+        86.13128438783686
+      ]
+    ],
+    "fit_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "check_indices": [
+      4,
+      5,
+      6
+    ],
+    "errors_m": [
+      0.022309750894750152,
+      0.027762225625910644,
+      0.02809503333761507,
+      0.02264255860641894,
+      0.07590896037129817,
+      0.052100754190380134,
+      0.014063055335517159
+    ],
+    "max_check_error_m": 0.07590896037129817,
+    "absolute_accuracy": "not independently established"
+  },
+  "selection_uncertainty": "Clear paint typically 1-3 image pixels; obscured T centers/segments inferred from verified row pattern, allow approximately 1-2m. Absolute source accuracy unestablished.",
+  "parking_row_counts": {
+    "NW": 4,
+    "NE": 4,
+    "SE": 3
+  },
+  "apron_boundary_pixels": [
+    [
+      1385,
+      109
+    ],
+    [
+      1779,
+      749
+    ],
+    [
+      1294,
+      1038
+    ],
+    [
+      1283,
+      1050
+    ],
+    [
+      1272,
+      1068
+    ],
+    [
+      1265,
+      1088
+    ],
+    [
+      1261,
+      1108
+    ],
+    [
+      1260,
+      1124
+    ],
+    [
+      1187,
+      1156
+    ],
+    [
+      789,
+      477
+    ]
+  ],
+  "markings": [
+    {
+      "id": "EA-TAXI-U",
+      "name": "East apron internal taxi guide",
+      "style": 1,
+      "pixels": [
+        [
+          1047,
+          531
+        ],
+        [
+          1292,
+          387
+        ],
+        [
+          1297.656494140625,
+          384.08349609375
+        ],
+        [
+          1303.361328125,
+          381.71484375
+        ],
+        [
+          1309.092529296875,
+          379.90283203125
+        ],
+        [
+          1314.828125,
+          378.65625
+        ],
+        [
+          1320.546142578125,
+          377.98388671875
+        ],
+        [
+          1326.224609375,
+          377.89453125
+        ],
+        [
+          1331.841552734375,
+          378.39697265625
+        ],
+        [
+          1337.375,
+          379.5
+        ],
+        [
+          1342.802978515625,
+          381.21240234375
+        ],
+        [
+          1348.103515625,
+          383.54296875
+        ],
+        [
+          1353.254638671875,
+          386.50048828125
+        ],
+        [
+          1358.234375,
+          390.09375
+        ],
+        [
+          1363.020751953125,
+          394.33154296875
+        ],
+        [
+          1367.591796875,
+          399.22265625
+        ],
+        [
+          1371.925537109375,
+          404.77587890625
+        ],
+        [
+          1376.0,
+          411.0
+        ],
+        [
+          1502,
+          633
+        ],
+        [
+          1505.38916015625,
+          639.405029296875
+        ],
+        [
+          1508.06640625,
+          645.849609375
+        ],
+        [
+          1510.04638671875,
+          652.302978515625
+        ],
+        [
+          1511.34375,
+          658.734375
+        ],
+        [
+          1511.97314453125,
+          665.113037109375
+        ],
+        [
+          1511.94921875,
+          671.408203125
+        ],
+        [
+          1511.28662109375,
+          677.589111328125
+        ],
+        [
+          1510.0,
+          683.625
+        ],
+        [
+          1508.10400390625,
+          689.485107421875
+        ],
+        [
+          1505.61328125,
+          695.138671875
+        ],
+        [
+          1502.54248046875,
+          700.554931640625
+        ],
+        [
+          1498.90625,
+          705.703125
+        ],
+        [
+          1494.71923828125,
+          710.552490234375
+        ],
+        [
+          1489.99609375,
+          715.072265625
+        ],
+        [
+          1484.75146484375,
+          719.231689453125
+        ],
+        [
+          1479.0,
+          723.0
+        ],
+        [
+          1237,
+          855
+        ]
+      ],
+      "coordinates_lon_lat": [
+        [
+          -81.61736600620092,
+          27.89701397155094
+        ],
+        [
+          -81.61703487707781,
+          27.897185995833837
+        ],
+        [
+          -81.61702723209551,
+          27.897189480153866
+        ],
+        [
+          -81.61701952183313,
+          27.89719231032281
+        ],
+        [
+          -81.61701177598734,
+          27.897194475838862
+        ],
+        [
+          -81.61700402425487,
+          27.897195966200204
+        ],
+        [
+          -81.61699629633242,
+          27.897196770905015
+        ],
+        [
+          -81.61698862191669,
+          27.89719687945148
+        ],
+        [
+          -81.61698103070438,
+          27.897196281337784
+        ],
+        [
+          -81.6169735523922,
+          27.89719496606211
+        ],
+        [
+          -81.61696621667686,
+          27.89719292312264
+        ],
+        [
+          -81.61695905325506,
+          27.897190142017557
+        ],
+        [
+          -81.61695209182349,
+          27.897186612245044
+        ],
+        [
+          -81.61694536207888,
+          27.897182323303284
+        ],
+        [
+          -81.61693889371793,
+          27.897177264690463
+        ],
+        [
+          -81.61693271643732,
+          27.897171425904762
+        ],
+        [
+          -81.61692685993377,
+          27.89716479644437
+        ],
+        [
+          -81.61692135390399,
+          27.89715736580746
+        ],
+        [
+          -81.61675108641013,
+          27.896892325880366
+        ],
+        [
+          -81.6167465065789,
+          27.896884679005108
+        ],
+        [
+          -81.61674288889814,
+          27.896876984671866
+        ],
+        [
+          -81.61674021356772,
+          27.89686927961671
+        ],
+        [
+          -81.61673846078753,
+          27.896861600575697
+        ],
+        [
+          -81.61673761075745,
+          27.896853984284906
+        ],
+        [
+          -81.61673764367737,
+          27.896846467480398
+        ],
+        [
+          -81.61673853974717,
+          27.89683908689824
+        ],
+        [
+          -81.61674027916675,
+          27.8968318792745
+        ],
+        [
+          -81.61674284213598,
+          27.896824881345246
+        ],
+        [
+          -81.61674620885474,
+          27.896818129846547
+        ],
+        [
+          -81.61675035952294,
+          27.896811661514466
+        ],
+        [
+          -81.61675527434043,
+          27.896805513085074
+        ],
+        [
+          -81.61676093350714,
+          27.896799721294435
+        ],
+        [
+          -81.61676731722292,
+          27.89679432287862
+        ],
+        [
+          -81.61677440568766,
+          27.896789354573695
+        ],
+        [
+          -81.61678217910126,
+          27.896784853115726
+        ],
+        [
+          -81.61710925263176,
+          27.896627158513052
+        ]
+      ],
+      "evidence": "Visible full route; rounded bends fitted to observed paint. Both open ends retained."
+    },
+    {
+      "id": "EA-NW-01-stem",
+      "name": "EA-NW-01 T stem",
+      "style": 1,
+      "pixels": [
+        [
+          937.0,
+          454.0
+        ],
+        [
+          913.0,
+          414.0
+        ]
+      ],
+      "coordinates_lon_lat": [
+        [
+          -81.61751466326946,
+          27.897105878205394
+        ],
+        [
+          -81.61754709538525,
+          27.89715363272438
+        ]
+      ],
+      "evidence": "Paint-referenced row; occluded segments follow the verified repeated T pattern."
+    },
+    {
+      "id": "EA-NW-01-crossbar",
+      "name": "EA-NW-01 T crossbar",
+      "style": 1,
+      "pixels": [
+        [
+          912.5,
+          468.5
+        ],
+        [
+          961.5,
+          439.5
+        ]
+      ],
+      "coordinates_lon_lat": [
+        [
+          -81.61754777619106,
+          27.89708855637125
+        ],
+        [
+          -81.61748155034786,
+          27.897123200039537
+        ]
+      ],
+      "evidence": "Paint-referenced row; occluded segments follow the verified repeated T pattern."
+    },
+    {
+      "id": "EA-NW-02-stem",
+      "name": "EA-NW-02 T stem",
+      "style": 1,
+      "pixels": [
+        [
+          1053.0,
+          384.0
+        ],
+        [
+          1029.0,
+          344.0
+        ]
+      ],
+      "coordinates_lon_lat": [
+        [
+          -81.61735788359728,
+          27.897189500111203
+        ],
+        [
+          -81.61739031571305,
+          27.897237254630188
+        ]
+      ],
+      "evidence": "Paint-referenced row; occluded segments follow the verified repeated T pattern."
+    },
+    {
+      "id": "EA-NW-02-crossbar",
+      "name": "EA-NW-02 T crossbar",
+      "style": 1,
+      "pixels": [
+        [
+          1028.5,
+          398.5
+        ],
+        [
+          1077.5,
+          369.5
+        ]
+      ],
+      "coordinates_lon_lat": [
+        [
+          -81.61739099651888,
+          27.897172178277057
+        ],
+        [
+          -81.61732477067568,
+          27.897206821945346
+        ]
+      ],
+      "evidence": "Paint-referenced row; occluded segments follow the verified repeated T pattern."
+    },
+    {
+      "id": "EA-NW-03-stem",
+      "name": "EA-NW-03 T stem",
+      "style": 1,
+      "pixels": [
+        [
+          1170.0,
+          315.0
+        ],
+        [
+          1146.0,
+          275.0
+        ]
+      ],
+      "coordinates_lon_lat": [
+        [
+          -81.61719975252504,
+          27.897271928284407
+        ],
+        [
+          -81.61723218464083,
+          27.897319682803392
+        ]
+      ],
+      "evidence": "Paint-referenced row; occluded segments follow the verified repeated T pattern."
+    },
+    {
+      "id": "EA-NW-03-crossbar",
+      "name": "EA-NW-03 T crossbar",
+      "style": 1,
+      "pixels": [
+        [
+          1145.5,
+          329.5
+        ],
+        [
+          1194.5,
+          300.5
+        ]
+      ],
+      "coordinates_lon_lat": [
+        [
+          -81.61723286544664,
+          27.897254606450264
+        ],
+        [
+          -81.61716663960345,
+          27.89728925011855
+        ]
+      ],
+      "evidence": "Paint-referenced row; occluded segments follow the verified repeated T pattern."
+    },
+    {
+      "id": "EA-NW-04-stem",
+      "name": "EA-NW-04 T stem",
+      "style": 1,
+      "pixels": [
+        [
+          1287.0,
+          246.0
+        ],
+        [
+          1263.0,
+          206.0
+        ]
+      ],
+      "coordinates_lon_lat": [
+        [
+          -81.61704162145281,
+          27.897354356457612
+        ],
+        [
+          -81.6170740535686,
+          27.8974021109766
+        ]
+      ],
+      "evidence": "Paint-referenced row; occluded segments follow the verified repeated T pattern."
+    },
+    {
+      "id": "EA-NW-04-crossbar",
+      "name": "EA-NW-04 T crossbar",
+      "style": 1,
+      "pixels": [
+        [
+          1262.5,
+          260.5
+        ],
+        [
+          1311.5,
+          231.5
+        ]
+      ],
+      "coordinates_lon_lat": [
+        [
+          -81.61707473437441,
+          27.89733703462347
+        ],
+        [
+          -81.61700850853121,
+          27.897371678291755
+        ]
+      ],
+      "evidence": "Paint-referenced row; occluded segments follow the verified repeated T pattern."
+    },
+    {
+      "id": "EA-NE-01-stem",
+      "name": "EA-NE-01 T stem",
+      "style": 1,
+      "pixels": [
+        [
+          1416.0,
+          284.0
+        ],
+        [
+          1456.0,
+          260.0
+        ]
+      ],
+      "coordinates_lon_lat": [
+        [
+          -81.61686728239913,
+          27.897309024278776
+        ],
+        [
+          -81.616813220456,
+          27.89733769472098
+        ]
+      ],
+      "evidence": "Paint-referenced row; occluded segments follow the verified repeated T pattern."
+    },
+    {
+      "id": "EA-NE-01-crossbar",
+      "name": "EA-NE-01 T crossbar",
+      "style": 1,
+      "pixels": [
+        [
+          1401.5,
+          259.5
+        ],
+        [
+          1430.5,
+          308.5
+        ]
+      ],
+      "coordinates_lon_lat": [
+        [
+          -81.61688687677146,
+          27.89733827398684
+        ],
+        [
+          -81.61684768802678,
+          27.89727977457071
+        ]
+      ],
+      "evidence": "Paint-referenced row; occluded segments follow the verified repeated T pattern."
+    },
+    {
+      "id": "EA-NE-02-stem",
+      "name": "EA-NE-02 T stem",
+      "style": 1,
+      "pixels": [
+        [
+          1489.0,
+          405.0
+        ],
+        [
+          1529.0,
+          381.0
+        ]
+      ],
+      "coordinates_lon_lat": [
+        [
+          -81.61676863465173,
+          27.89716456698922
+        ],
+        [
+          -81.6167145727086,
+          27.897193237431424
+        ]
+      ],
+      "evidence": "Paint-referenced row; occluded segments follow the verified repeated T pattern."
+    },
+    {
+      "id": "EA-NE-02-crossbar",
+      "name": "EA-NE-02 T crossbar",
+      "style": 1,
+      "pixels": [
+        [
+          1474.5,
+          380.5
+        ],
+        [
+          1503.5,
+          429.5
+        ]
+      ],
+      "coordinates_lon_lat": [
+        [
+          -81.61678822902407,
+          27.897193816697285
+        ],
+        [
+          -81.61674904027939,
+          27.897135317281155
+        ]
+      ],
+      "evidence": "Paint-referenced row; occluded segments follow the verified repeated T pattern."
+    },
+    {
+      "id": "EA-NE-03-stem",
+      "name": "EA-NE-03 T stem",
+      "style": 1,
+      "pixels": [
+        [
+          1562.0,
+          526.0
+        ],
+        [
+          1602.0,
+          502.0
+        ]
+      ],
+      "coordinates_lon_lat": [
+        [
+          -81.61666998690434,
+          27.89702010969966
+        ],
+        [
+          -81.61661592496121,
+          27.897048780141866
+        ]
+      ],
+      "evidence": "Paint-referenced row; occluded segments follow the verified repeated T pattern."
+    },
+    {
+      "id": "EA-NE-03-crossbar",
+      "name": "EA-NE-03 T crossbar",
+      "style": 1,
+      "pixels": [
+        [
+          1547.5,
+          501.5
+        ],
+        [
+          1576.5,
+          550.5
+        ]
+      ],
+      "coordinates_lon_lat": [
+        [
+          -81.61668958127667,
+          27.897049359407728
+        ],
+        [
+          -81.616650392532,
+          27.896990859991597
+        ]
+      ],
+      "evidence": "Paint-referenced row; occluded segments follow the verified repeated T pattern."
+    },
+    {
+      "id": "EA-NE-04-stem",
+      "name": "EA-NE-04 T stem",
+      "style": 1,
+      "pixels": [
+        [
+          1635.0,
+          647.0
+        ],
+        [
+          1675.0,
+          623.0
+        ]
+      ],
+      "coordinates_lon_lat": [
+        [
+          -81.61657133915695,
+          27.896875652410106
+        ],
+        [
+          -81.61651727721382,
+          27.89690432285231
+        ]
+      ],
+      "evidence": "Paint-referenced row; occluded segments follow the verified repeated T pattern."
+    },
+    {
+      "id": "EA-NE-04-crossbar",
+      "name": "EA-NE-04 T crossbar",
+      "style": 1,
+      "pixels": [
+        [
+          1620.5,
+          622.5
+        ],
+        [
+          1649.5,
+          671.5
+        ]
+      ],
+      "coordinates_lon_lat": [
+        [
+          -81.61659093352928,
+          27.89690490211817
+        ],
+        [
+          -81.6165517447846,
+          27.89684640270204
+        ]
+      ],
+      "evidence": "Paint-referenced row; occluded segments follow the verified repeated T pattern."
+    },
+    {
+      "id": "EA-SE-01-stem",
+      "name": "EA-SE-01 T stem",
+      "style": 1,
+      "pixels": [
+        [
+          1375.0,
+          914.0
+        ],
+        [
+          1399.0,
+          954.0
+        ]
+      ],
+      "coordinates_lon_lat": [
+        [
+          -81.61692275209164,
+          27.896556754038382
+        ],
+        [
+          -81.61689031997587,
+          27.896508999519398
+        ]
+      ],
+      "evidence": "Paint-referenced row; occluded segments follow the verified repeated T pattern."
+    },
+    {
+      "id": "EA-SE-01-crossbar",
+      "name": "EA-SE-01 T crossbar",
+      "style": 1,
+      "pixels": [
+        [
+          1350.5,
+          928.5
+        ],
+        [
+          1399.5,
+          899.5
+        ]
+      ],
+      "coordinates_lon_lat": [
+        [
+          -81.61695586501324,
+          27.89653943220424
+        ],
+        [
+          -81.61688963917005,
+          27.896574075872525
+        ]
+      ],
+      "evidence": "Paint-referenced row; occluded segments follow the verified repeated T pattern."
+    },
+    {
+      "id": "EA-SE-02-stem",
+      "name": "EA-SE-02 T stem",
+      "style": 1,
+      "pixels": [
+        [
+          1486.0,
+          847.0
+        ],
+        [
+          1510.0,
+          887.0
+        ]
+      ],
+      "coordinates_lon_lat": [
+        [
+          -81.61677273016235,
+          27.896636792138914
+        ],
+        [
+          -81.61674029804657,
+          27.89658903761993
+        ]
+      ],
+      "evidence": "Paint-referenced row; occluded segments follow the verified repeated T pattern."
+    },
+    {
+      "id": "EA-SE-02-crossbar",
+      "name": "EA-SE-02 T crossbar",
+      "style": 1,
+      "pixels": [
+        [
+          1461.5,
+          861.5
+        ],
+        [
+          1510.5,
+          832.5
+        ]
+      ],
+      "coordinates_lon_lat": [
+        [
+          -81.61680584308395,
+          27.89661947030477
+        ],
+        [
+          -81.61673961724075,
+          27.896654113973057
+        ]
+      ],
+      "evidence": "Paint-referenced row; occluded segments follow the verified repeated T pattern."
+    },
+    {
+      "id": "EA-SE-03-stem",
+      "name": "EA-SE-03 T stem",
+      "style": 1,
+      "pixels": [
+        [
+          1597.0,
+          780.0
+        ],
+        [
+          1621.0,
+          820.0
+        ]
+      ],
+      "coordinates_lon_lat": [
+        [
+          -81.61662270823305,
+          27.896716830239445
+        ],
+        [
+          -81.61659027611728,
+          27.89666907572046
+        ]
+      ],
+      "evidence": "Paint-referenced row; occluded segments follow the verified repeated T pattern."
+    },
+    {
+      "id": "EA-SE-03-crossbar",
+      "name": "EA-SE-03 T crossbar",
+      "style": 1,
+      "pixels": [
+        [
+          1572.5,
+          794.5
+        ],
+        [
+          1621.5,
+          765.5
+        ]
+      ],
+      "coordinates_lon_lat": [
+        [
+          -81.61665582115465,
+          27.8966995084053
+        ],
+        [
+          -81.61658959531145,
+          27.896734152073588
+        ]
+      ],
+      "evidence": "Paint-referenced row; occluded segments follow the verified repeated T pattern."
+    }
+  ],
+  "parking": [
+    {
+      "id": "EA-NW-01",
+      "name": "East apron NW 1",
+      "paint_junction_lon_lat": [
+        -81.61751466326946,
+        27.897105878205394
+      ],
+      "reference_center_lon_lat": [
+        -81.61752512510726,
+        27.8971212826901
+      ],
+      "heading_true_deg": 149.03,
+      "type": "tie_down",
+      "aircraft": "props",
+      "size": "A",
+      "reference_definition": "Aircraft reference center 2m aft of T junction along its stem; operational test pending."
+    },
+    {
+      "id": "EA-NW-02",
+      "name": "East apron NW 2",
+      "paint_junction_lon_lat": [
+        -81.61735788359728,
+        27.897189500111203
+      ],
+      "reference_center_lon_lat": [
+        -81.61736834543507,
+        27.89720490459591
+      ],
+      "heading_true_deg": 149.03,
+      "type": "tie_down",
+      "aircraft": "props",
+      "size": "A",
+      "reference_definition": "Aircraft reference center 2m aft of T junction along its stem; operational test pending."
+    },
+    {
+      "id": "EA-NW-03",
+      "name": "East apron NW 3",
+      "paint_junction_lon_lat": [
+        -81.61719975252504,
+        27.897271928284407
+      ],
+      "reference_center_lon_lat": [
+        -81.61721021436284,
+        27.897287332769114
+      ],
+      "heading_true_deg": 149.03,
+      "type": "tie_down",
+      "aircraft": "props",
+      "size": "A",
+      "reference_definition": "Aircraft reference center 2m aft of T junction along its stem; operational test pending."
+    },
+    {
+      "id": "EA-NW-04",
+      "name": "East apron NW 4",
+      "paint_junction_lon_lat": [
+        -81.61704162145281,
+        27.897354356457612
+      ],
+      "reference_center_lon_lat": [
+        -81.6170520832906,
+        27.897369760942322
+      ],
+      "heading_true_deg": 149.03,
+      "type": "tie_down",
+      "aircraft": "props",
+      "size": "A",
+      "reference_definition": "Aircraft reference center 2m aft of T junction along its stem; operational test pending."
+    },
+    {
+      "id": "EA-NE-01",
+      "name": "East apron NE 1",
+      "paint_junction_lon_lat": [
+        -81.61686728239913,
+        27.897309024278776
+      ],
+      "reference_center_lon_lat": [
+        -81.61684985114628,
+        27.89731826852155
+      ],
+      "heading_true_deg": 239.03,
+      "type": "tie_down",
+      "aircraft": "props",
+      "size": "A",
+      "reference_definition": "Aircraft reference center 2m aft of T junction along its stem; operational test pending."
+    },
+    {
+      "id": "EA-NE-02",
+      "name": "East apron NE 2",
+      "paint_junction_lon_lat": [
+        -81.61676863465173,
+        27.89716456698922
+      ],
+      "reference_center_lon_lat": [
+        -81.61675120339889,
+        27.897173811231994
+      ],
+      "heading_true_deg": 239.03,
+      "type": "tie_down",
+      "aircraft": "props",
+      "size": "A",
+      "reference_definition": "Aircraft reference center 2m aft of T junction along its stem; operational test pending."
+    },
+    {
+      "id": "EA-NE-03",
+      "name": "East apron NE 3",
+      "paint_junction_lon_lat": [
+        -81.61666998690434,
+        27.89702010969966
+      ],
+      "reference_center_lon_lat": [
+        -81.6166525556515,
+        27.897029353942436
+      ],
+      "heading_true_deg": 239.03,
+      "type": "tie_down",
+      "aircraft": "props",
+      "size": "A",
+      "reference_definition": "Aircraft reference center 2m aft of T junction along its stem; operational test pending."
+    },
+    {
+      "id": "EA-NE-04",
+      "name": "East apron NE 4",
+      "paint_junction_lon_lat": [
+        -81.61657133915695,
+        27.896875652410106
+      ],
+      "reference_center_lon_lat": [
+        -81.6165539079041,
+        27.896884896652878
+      ],
+      "heading_true_deg": 239.03,
+      "type": "tie_down",
+      "aircraft": "props",
+      "size": "A",
+      "reference_definition": "Aircraft reference center 2m aft of T junction along its stem; operational test pending."
+    },
+    {
+      "id": "EA-SE-01",
+      "name": "East apron SE 1",
+      "paint_junction_lon_lat": [
+        -81.61692275209164,
+        27.896556754038382
+      ],
+      "reference_center_lon_lat": [
+        -81.61691229025385,
+        27.896541349553676
+      ],
+      "heading_true_deg": 329.03,
+      "type": "tie_down",
+      "aircraft": "props",
+      "size": "A",
+      "reference_definition": "Aircraft reference center 2m aft of T junction along its stem; operational test pending."
+    },
+    {
+      "id": "EA-SE-02",
+      "name": "East apron SE 2",
+      "paint_junction_lon_lat": [
+        -81.61677273016235,
+        27.896636792138914
+      ],
+      "reference_center_lon_lat": [
+        -81.61676226832455,
+        27.896621387654207
+      ],
+      "heading_true_deg": 329.03,
+      "type": "tie_down",
+      "aircraft": "props",
+      "size": "A",
+      "reference_definition": "Aircraft reference center 2m aft of T junction along its stem; operational test pending."
+    },
+    {
+      "id": "EA-SE-03",
+      "name": "East apron SE 3",
+      "paint_junction_lon_lat": [
+        -81.61662270823305,
+        27.896716830239445
+      ],
+      "reference_center_lon_lat": [
+        -81.61661224639526,
+        27.89670142575474
+      ],
+      "heading_true_deg": 329.03,
+      "type": "tie_down",
+      "aircraft": "props",
+      "size": "A",
+      "reference_definition": "Aircraft reference center 2m aft of T junction along its stem; operational test pending."
+    }
+  ],
+  "retained_open_guidance_ends": true,
+  "entrance": {
+    "eastbound_pixels": [
+      [
+        1195,
+        1100
+      ],
+      [
+        1232,
+        1163
+      ],
+      [
+        1239.52392578125,
+        1174.510986328125
+      ],
+      [
+        1247.80078125,
+        1184.681640625
+      ],
+      [
+        1256.76318359375,
+        1193.531005859375
+      ],
+      [
+        1266.34375,
+        1201.078125
+      ],
+      [
+        1276.47509765625,
+        1207.342041015625
+      ],
+      [
+        1287.08984375,
+        1212.341796875
+      ],
+      [
+        1298.12060546875,
+        1216.096435546875
+      ],
+      [
+        1309.5,
+        1218.625
+      ],
+      [
+        1321.16064453125,
+        1219.946533203125
+      ],
+      [
+        1333.03515625,
+        1220.080078125
+      ],
+      [
+        1345.05615234375,
+        1219.044677734375
+      ],
+      [
+        1357.15625,
+        1216.859375
+      ],
+      [
+        1369.26806640625,
+        1213.543212890625
+      ],
+      [
+        1381.32421875,
+        1209.115234375
+      ],
+      [
+        1393.25732421875,
+        1203.594482421875
+      ],
+      [
+        1405.0,
+        1197.0
+      ]
+    ],
+    "westbound_pixels": [
+      [
+        1232.0,
+        1163.0
+      ],
+      [
+        1238.21533203125,
+        1175.028076171875
+      ],
+      [
+        1243.00390625,
+        1187.083984375
+      ],
+      [
+        1246.39208984375,
+        1199.125244140625
+      ],
+      [
+        1248.40625,
+        1211.109375
+      ],
+      [
+        1249.07275390625,
+        1222.993896484375
+      ],
+      [
+        1248.41796875,
+        1234.736328125
+      ],
+      [
+        1246.46826171875,
+        1246.294189453125
+      ],
+      [
+        1243.25,
+        1257.625
+      ],
+      [
+        1238.78955078125,
+        1268.686279296875
+      ],
+      [
+        1233.11328125,
+        1279.435546875
+      ],
+      [
+        1226.24755859375,
+        1289.830322265625
+      ],
+      [
+        1218.21875,
+        1299.828125
+      ],
+      [
+        1209.05322265625,
+        1309.386474609375
+      ],
+      [
+        1198.77734375,
+        1318.462890625
+      ],
+      [
+        1187.41748046875,
+        1327.014892578125
+      ],
+      [
+        1175.0,
+        1335.0
+      ]
+    ],
+    "eastbound_lon_lat": [
+      [
+        -81.61716603807663,
+        27.896334600482728
+      ],
+      [
+        -81.61711603868858,
+        27.896259386854577
+      ],
+      [
+        -81.61710587122506,
+        27.89624564451541
+      ],
+      [
+        -81.61709468605801,
+        27.89623350285655
+      ],
+      [
+        -81.61708257425657,
+        27.896222939117614
+      ],
+      [
+        -81.61706962688991,
+        27.89621393053822
+      ],
+      [
+        -81.61705593502721,
+        27.89620645435799
+      ],
+      [
+        -81.6170415897376,
+        27.896200487816543
+      ],
+      [
+        -81.61702668209024,
+        27.89619600815349
+      ],
+      [
+        -81.6170113031543,
+        27.896192992608455
+      ],
+      [
+        -81.61699554399894,
+        27.896191418421058
+      ],
+      [
+        -81.61697949569331,
+        27.89619126283091
+      ],
+      [
+        -81.61696324930658,
+        27.896192503077636
+      ],
+      [
+        -81.6169468959079,
+        27.896195116400854
+      ],
+      [
+        -81.61693052656643,
+        27.896199080040176
+      ],
+      [
+        -81.61691423235135,
+        27.89620437123523
+      ],
+      [
+        -81.61689810433178,
+        27.89621096722562
+      ],
+      [
+        -81.6168822335769,
+        27.89621884525098
+      ]
+    ],
+    "westbound_lon_lat": [
+      [
+        -81.61711603868858,
+        27.896259386854577
+      ],
+      [
+        -81.61710763982819,
+        27.896245026653354
+      ],
+      [
+        -81.61710116922342,
+        27.896230632754026
+      ],
+      [
+        -81.61709659123524,
+        27.896216255889353
+      ],
+      [
+        -81.61709387022465,
+        27.8962019467921
+      ],
+      [
+        -81.61709297055265,
+        27.896187756195022
+      ],
+      [
+        -81.6170938565802,
+        27.89617373483088
+      ],
+      [
+        -81.61709649266831,
+        27.89615993343244
+      ],
+      [
+        -81.61710084317798,
+        27.896146402732455
+      ],
+      [
+        -81.61710687247017,
+        27.89613319346369
+      ],
+      [
+        -81.6171145449059,
+        27.896120356358903
+      ],
+      [
+        -81.61712382484616,
+        27.896107942150856
+      ],
+      [
+        -81.61713467665192,
+        27.896096001572307
+      ],
+      [
+        -81.61714706468418,
+        27.896084585356014
+      ],
+      [
+        -81.61716095330392,
+        27.896073744234744
+      ],
+      [
+        -81.61717630687215,
+        27.896063528941255
+      ],
+      [
+        -81.61719308974985,
+        27.896053990208305
+      ]
+    ]
+  },
+  "not_claimed": [
+    "Survey-grade placement",
+    "Large-aircraft compatibility",
+    "Simulator taxi validation",
+    "AI/ATC routing"
+  ],
+  "apron_boundary_lon_lat": [
+    [
+      -81.61690916243266,
+      27.897517974418456
+    ],
+    [
+      -81.61637673365135,
+      27.896753905374034
+    ],
+    [
+      -81.61703223452604,
+      27.896408664379376
+    ],
+    [
+      -81.61704710206169,
+      27.896394332091678
+    ],
+    [
+      -81.61706197015434,
+      27.896372835452773
+    ],
+    [
+      -81.61707143246115,
+      27.896348952000533
+    ],
+    [
+      -81.61707684028931,
+      27.896325069526096
+    ],
+    [
+      -81.61707819326752,
+      27.8963059642636
+    ],
+    [
+      -81.61717685521829,
+      27.89626773059729
+    ],
+    [
+      -81.61771468635062,
+      27.897078366620846
+    ]
+  ],
+  "taxiway_A_alignment": {
+    "reference_centerline_pixels": [
+      [
+        1110,
+        1373
+      ],
+      [
+        1405,
+        1197
+      ],
+      [
+        1650,
+        1050
+      ]
+    ],
+    "translation_east_north_m": [
+      3.4903459493560427,
+      -5.91021565549041
+    ],
+    "signed_checks_m": [
+      -7.090227838043134,
+      -6.883931377093631,
+      -6.6175496859066545
+    ],
+    "check_spread_m": 0.47267815213647957,
+    "scope": "Straight A alignment from visible paint; retain FAA runway-axis end anchors and verify both end loops."
+  }
+}

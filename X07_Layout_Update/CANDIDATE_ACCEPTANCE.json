@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-05",
+  "version": "0.3.0-candidate",
+  "purpose": "Reversible local test-pilot build; final acceptance pending",
+  "status": "Static and saved-reference checks passed for candidate testing",
+  "geometry": {
+    "geometry_passed": true,
+    "guides_contained_on_pavement": true,
+    "holding_bar_orientation_passed": true,
+    "holding_positions": 11,
+    "runway_lead_off_curves": 0,
+    "lights": 182,
+    "parking_starts": 14,
+    "east_apron_positions": 11,
+    "east_apron_T_patterns": 11,
+    "east_apron_internal_guide": true,
+    "east_apron_reference_inventory_accounted_for": true,
+    "fbo_footprints_clear_reference_building": true,
+    "skyhawk_footprints_on_pavement": true,
+    "skyhawk_parked_footprints_nonoverlapping": true,
+    "skyhawk_internal_guide_wing_envelope_on_pavement": true,
+    "minimum_parked_footprint_to_guide_m": 11.18,
+    "airport_line_geometries_checked": 40,
+    "duplicate_complete_lines": [],
+    "operational_taxi_test": "pending - simulator intentionally not launched",
+    "minimum_fixture_pair_spacing_m": 8.157,
+    "minimum_pavement_light_clearance_m": 1.507,
+    "lower_overlay_exclusion_covers_airport": true,
+    "references": "Google Earth Pro registered overhead views; earlier Esri capture 2026-01-20 is not the Google photography date"
+  },
+  "compiled_overlay": {
+    "dsf_round_trip": "passed",
+    "retained_objects": 5,
+    "fixed_lights": 182,
+    "lead_off_guides": 0,
+    "holding_bars": 11,
+    "holding_signs": 11,
+    "coordinates_checked": 198,
+    "maximum_compiled_coordinate_error_m": 0.067,
+    "minimum_compiled_fixture_spacing_m": 8.123
+  },
+  "partial_line_overlaps": {
+    "apt_line_count": 40,
+    "same_style_partial_overlaps_over_20cm": [],
+    "limits": "Exact shared segments only; near-parallel doubles require reference/visual review."
+  },
+  "reference_review": {
+    "method": "Offline visual comparison of actual built geometry against saved registered Earth Pro captures",
+    "images_sha256": {
+      "X07-network-review-X07-line-audit-runway17.png": "04212fbc6b5c4c3fae4cc7895cad385f56e842cb1aafb14f3f9d69627998fc5e",
+      "X07-network-review-X07-line-audit-runway35.png": "0ef0be1351ce23ed6a0f485f766d68bef2e7a4b6b3c37f94816256b8b1a09f9e",
+      "X07-network-review-X07-line-audit-B4.png": "af50cb8448f0700f77144b9b0b216c21e9644371a704ddd9342be00603502c20",
+      "X07-network-review-X07-line-audit-B-north-connector.png": "a29c608cb64d91ebbe23129e358c5ff31cd2356ab6d010e9c63ed7984af28a99",
+      "X07-network-review-X07-line-audit-A-midfield.png": "f86f2d690663bd722fa067ef2698f9e33fdb46e05bbc2f9179a22c7b96f8afa8",
+      "X07-network-review-X07-line-audit-central-crossing.png": "44318ee4c3a2066ffe609834a2da5853798af2c4f1b9899aa7f14ec091cd69be",
+      "X07-network-review-X07-line-audit-B-north.png": "715a8f7642c74495f473975455bee0f813537b594b8e206b622e2539f157587d",
+      "X07-network-review-X07-line-audit-FBO.png": "81ab5f59ce30d80357968ca37f8911c65c23bc228bb21c312a33206a4a1b242d",
+      "X07-network-review-X07-line-audit-runway24-detail.png": "4f2ed53dd5df76f8d6d6cef6bf233c8182034deccd7eb200f8508cec4f6598b1",
+      "X07-network-review-X07-line-audit-runway06-detail.png": "00c863d5a7a4ead7243b3038a4153afb140d27c66d1d597f35a27cede5cbaa5c",
+      "X07-network-review-X07-line-audit-runway06.png": "dcda089e782e8413537f932102c09abd5e3f330d1edcd5d1dac0bd2fa1338d88",
+      "X07-east-apron-clean-preview.png": "0b4efd4d1c9151cfbeff90ade316b3108e364dcd5eb894280453306f6ccaf387"
+    },
+    "features": "East parking/U guide, A/B straights, both end loops, central intersection, midfield branch, northern connector, B4 and FBO joins",
+    "limitations": "Not a new live Google Earth sweep. Same-imagery registration does not establish survey accuracy; source uncertainty remains."
+  },
+  "pending": [
+    "WorldEditor local X-Plane12 validation",
+    "Final live Earth detail sweep",
+    "Installed simulator rendering and operational taxi/flight/night tests by user"
+  ],
+  "desktop_blocker": "The supported desktop-control runtime disappeared from available tools during interruption. WED launch succeeded earlier, but no import or validation completed.",
+  "release_decision": "Prepare and install a backed-up candidate for the authorized simulator test. Do not claim finished airport, WED pass, Gateway readiness or completed skill v2 release.",
+  "simulator_launched_by_engineer": false
+}

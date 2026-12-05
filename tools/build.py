@@ -2,6 +2,8 @@ from pathlib import Path
 import sys, json, math, shutil, hashlib, datetime, os, subprocess
 PROJECT=Path(__file__).resolve().parents[1]
 WORK=PROJECT/'source'
+east_apron_trace=json.loads((WORK/'x07-east-apron-trace.json').read_text())
+network_trace=json.loads((WORK/'x07-network-trace.json').read_text())
 from shapely.geometry import LineString, Polygon, Point
 from shapely.ops import unary_union
 from shapely.geometry.polygon import orient
@@ -24,6 +26,9 @@ def ll(p):
     return (math.degrees(2*math.atan(math.exp(y/6378137))-math.pi/2),math.degrees(x/6378137))
 def coord(p):
     lat,lon=ll(p); return f'{lat:.8f} {lon:.8f}'
+def fromll(lat,lon):
+    x=6378137*math.radians(float(lon)); y=6378137*math.log(math.tan(math.pi/4+math.radians(float(lat))/2))
+    return ((x-g['xmin'])*coslat,(y-g['ymax'])*coslat)
 def smooth(points,passes=2):
     # Chaikin refinement retains the two connection endpoints.
     for _ in range(passes):
@@ -33,41 +38,55 @@ def smooth(points,passes=2):
         q.append(points[-1]); points=q
     return points
 
-# Digitized from the georeferenced aerial reference. Coordinates below are
-# pixels in its 1200x1000 overview, not guessed geographic offsets.
-routes=[
- ('A',35,[(114,894.7),(87,849),(80,834),(80,821),(88,812),(98,805),(965,293),(976,291),(984,296),(990,306),(1023.1,356.1)],2),
- ('B',35,[(568.6,99),(591,93),(600,94),(605,102),(608,116),(758,810),(762,827),(758,837),(748,841),(735,844),(731.9,830)],2),
- ('A midfield connector',35,[(347,757),(318,708),(315,695),(319,687),(334,666)],2),
- ('B north hangar access',25,[(610,111),(623,108)],0),
- ('B hangar access 2',25,[(640,276),(658,272),(666,275)],1),
- ('B hangar access 3',25,[(652,351),(669,353),(679,361)],1),
- ('B apron access',35,[(665,401),(686,435),(693,440),(702,441),(715,434)],2),
- ('B4',49.5,[(694,660),(706,659),(718,656),(726,655)],1),
- ('Terminal apron access',25,[(741,427),(731,402),(728,395)],1),
- ('East hangar apron access',25,[(791,400),(781,379)],0),
- ('East tie-down apron access',35,[(876,337),(883,348)],0),
-]
-paths=[]
-for name,width,points,refine in routes:
-    line=LineString([metric(p) for p in smooth(points,refine)])
-    paths.append((name,line,width*.3048))
-
-# Explicitly join the access guides to their parent centerlines. The old draft
-# had endpoints near junctions rather than on the parent line.
-joins={'A midfield connector':[(1,'A')], 'B north hangar access':[(0,'B')],
- 'B hangar access 2':[(0,'B')], 'B hangar access 3':[(0,'B')],
- 'B apron access':[(0,'B'),(1,'A')], 'B4':[(1,'B')],
- 'Terminal apron access':[(0,'A')], 'East hangar apron access':[(0,'A')],
- 'East tie-down apron access':[(1,'A')]}
-parents={name:line for name,line,_ in paths if name in ('A','B')}
+# Source paint and pavement routes are separate: runway-axis connectors are
+# geometry-only extensions, not permission to paint over runway markings.
+faa=json.loads((WORK/'x07-faa-runway-data.json').read_text())
+ends={r['RWY_END_ID']:r for r in faa['APT_RWY_END.csv']}
+axes={a+'-'+b:LineString([fromll(ends[e]['LAT_DECIMAL'],ends[e]['LONG_DECIMAL']) for e in (a,b)])
+      for a,b in [('06','24'),('17','35')]}
+paths=[];painted_paths={}
+for route in network_trace['paths']:
+    name=route['name'];pts=[fromll(lat,lon) for lon,lat in route['coordinates_lon_lat']]
+    for connection in route['runway_connections']:
+        runway,which=connection.split(':'); index=0 if which=='start' else -1
+        p=Point(pts[index]);axis=axes[runway];q=axis.interpolate(axis.project(p)).coords[0]
+        assert p.distance(Point(q))<45, name+' unexpected runway reference distance'
+        if index==0:pts.insert(0,q)
+        else:pts.append(q)
+    paths.append((name,LineString(pts),route['width_m']))
+    if route['paint_coordinates_lon_lat']:
+        painted_paths[name]=LineString([fromll(lat,lon) for lon,lat in route['paint_coordinates_lon_lat']])
+# Preserve access pavement to the separate east hangar, without a guessed line.
+paths.append(('East hangar apron access',LineString([metric((791,400)),metric((781,379))]),25*.3048))
+for name,key in [('East tie-down apron access','eastbound_lon_lat'),('East apron westbound branch','westbound_lon_lat')]:
+    line=LineString([fromll(lat,lon) for lon,lat in east_apron_trace['entrance'][key]])
+    paths.append((name,line,35*.3048));painted_paths[name]=line
+joins={'A midfield connector':[(1,'A')],
+ 'A midfield westbound branch':[(0,'A midfield connector'),(1,'A')],
+ 'B north hangar access':[(0,'B')], 'B hangar access 2':[(0,'B')],
+ 'B hangar access 3':[(0,'B')], 'B apron access':[(0,'B')],
+ 'FBO north southbound branch':[(0,'B'),(1,'B apron access')],
+ 'B4':[(1,'B')], 'B4 southbound branch':[(0,'B4'),(1,'B')],
+ 'B north runway connector':[(1,'B')],
+ 'B north connector southbound branch':[(0,'B north runway connector'),(1,'B')],
+ 'Terminal apron access':[(1,'A')],
+ 'Terminal apron eastbound branch':[(0,'Terminal apron access'),(1,'A')],
+ 'East hangar apron access':[(0,'A')],
+ 'East tie-down apron access':[(1,'A')],
+ 'East apron westbound branch':[(0,'East tie-down apron access'),(1,'A')]}
+parents={name:line for name,line,_ in paths}
 for i,(name,line,width) in enumerate(paths):
     pts=list(line.coords)
     for end,parent in joins.get(name,[]):
-        index=0 if end==0 else -1; p=Point(pts[index]); route=parents[parent]
+        index=0 if end==0 else -1;p=Point(pts[index]);route=parents[parent]
         assert p.distance(route)<30, 'Unexpected reference discrepancy at '+name
         pts[index]=route.interpolate(route.project(p)).coords[0]
-    paths[i]=(name,LineString(pts),width)
+        if name in painted_paths:
+            paint=list(painted_paths[name].coords);pp=Point(paint[index])
+            assert pp.distance(route)<30,name+' paint join discrepancy'
+            paint[index]=route.interpolate(route.project(pp)).coords[0]
+            painted_paths[name]=LineString(paint)
+    paths[i]=(name,LineString(pts),width);parents[name]=paths[i][1]
 
 apron_pixels=[
  ('North T-hangar west apron',[(599,98),(613,95),(648,257),(644,267),(634,269)]),
@@ -77,10 +96,15 @@ apron_pixels=[
  ('East hangar apron',[(752,371),(772,361),(795,364),(803,375),(775,392)]),
  ('Main east tie-down apron',[(819,285),(879,249),(923,322),(865,356),(846,336)]),
 ]
-aprons=[(name,Polygon([metric(p) for p in pts])) for name,pts in apron_pixels]
-surfaces=[line.buffer(width/2,quad_segs=8,cap_style=2,join_style=1) for _,line,width in paths]
-surfaces += [poly for _,poly in aprons]
-pavement=unary_union(surfaces).buffer(0).simplify(.12,preserve_topology=True)
+apron_overrides={p['name']:Polygon([fromll(lat,lon) for lon,lat in p['coordinates_lon_lat']])
+                 for p in network_trace['aprons']}
+apron_overrides['Main east tie-down apron']=Polygon([fromll(lat,lon) for lon,lat in east_apron_trace['apron_boundary_lon_lat']])
+aprons=[(name,apron_overrides.get(name,Polygon([metric(p) for p in pts]))) for name,pts in apron_pixels]
+junction_pavement=[Polygon([fromll(lat,lon) for lon,lat in p['coordinates_lon_lat']])
+                   for p in network_trace['junction_pavement']]
+assert all(p.is_valid for p in junction_pavement), 'Invalid traced junction boundary'
+surfaces=[line.buffer(width/2,quad_segs=12,cap_style=2,join_style=1) for _,line,width in paths]
+pavement=unary_union(surfaces+[poly for _,poly in aprons]+junction_pavement).buffer(0)
 assert pavement.is_valid
 assert pavement.geom_type=='Polygon', 'A pavement connection is missing'
 
@@ -99,25 +123,22 @@ for a,b,width,edge,marks in [('06','24',30.48,2,2),('17','35',22.86,0,1)]:
 assert paths[0][1].distance(rwylines[0][2])<1
 assert paths[1][1].distance(rwylines[1][2])<1
 
-# Tie the runway-entry guide ends to the exact FAA runway axes.
-for i,(name,line,width) in enumerate(paths):
-    if name not in ('A','B','A midfield connector','B4'):continue
-    pts=list(line.coords); runway=rwylines[0 if name in ('A','A midfield connector') else 1][2]
-    for index in ([0,-1] if name in ('A','B') else [0]):
-        p=Point(pts[index]); assert p.distance(runway)<5
-        pts[index]=runway.interpolate(runway.project(p)).coords[0]
-    paths[i]=(name,LineString(pts),width)
-surfaces=[line.buffer(width/2,quad_segs=12,cap_style=2,join_style=1) for _,line,width in paths]
-pavement=unary_union(surfaces+[p for _,p in aprons]).buffer(0)
-encounters=transitions(paths,rwylines)
-curves=exit_guides(encounters)
-# Small turn fillets support the guidance, rather than drawing guides across grass.
-pavement=unary_union([pavement]+[c.buffer(w/2,quad_segs=12,cap_style=2) for _,c,w in curves]).buffer(0).simplify(.08,preserve_topology=True)
-assert pavement.is_valid and pavement.geom_type=='Polygon'
+# The routes already use FAA-axis geometry endpoints. No generic mirrored
+# runway paint is added: dark wear tracks are not evidence of painted guides.
+encounters=transitions(paths,rwylines,additional_routes={'B north runway connector'})
+curves=[]
 runway_union=unary_union(rwy_surfaces)
-for name,curve,width in curves:
-    assert pavement.union(runway_union).buffer(.2).covers(curve),name+' leaves pavement'
-holds=holding_positions(encounters,pavement)
+holds=[]
+for ref in network_trace['holds']:
+    pts=[fromll(lat,lon) for lon,lat in ref['coordinates_lon_lat']]
+    line=LineString(pts);p=line.interpolate(.5,normalized=True).coords[0]
+    a,b=ref['runway'].split('-');runway=axes[ref['runway']]
+    q=runway.interpolate(runway.project(Point(p))).coords[0]
+    dx,dy=q[0]-p[0],q[1]-p[1];norm=math.hypot(dx,dy);inward=(dx/norm,dy/norm)
+    if -(pts[-1][1]-pts[0][1])*inward[0]+(pts[-1][0]-pts[0][0])*inward[1]<0:pts.reverse()
+    holds.append(dict(name=ref['id']+' observed holding marking',points=pts,center=p,inward=inward,
+        runway=ref['runway'],route=ref['route'],width=line.length,q=q,runway_line=runway,reference_id=ref['id']))
+assert len(holds)==len(encounters), 'Reference hold inventory and runway encounters differ'
 
 out=['A','1200 X07 local layout update - FAA 2026-11-26 and georeferenced aerial reference','','1 127 0 0 X07 Lake Wales Muni',
  '1302 city Lake Wales','1302 country United States','1302 state Florida','1302 local_code X07','1302 region_code K7','1302 gui_label 3D',
@@ -136,31 +157,45 @@ def marking(name,pts,style):
     out.append('120 '+name)
     for i,p in enumerate(pts): out.append(f'{115 if i==len(pts)-1 else 111} {coord(p)}'+(' '+str(style) if i<len(pts)-1 else ''))
     markings.append((name,pts,style))
-for name,line,width in paths: marking(name+' centerline',list(line.coords),1)
+for name,line in painted_paths.items():
+    clipped=line.difference(runway_union.buffer(.1))
+    parts=list(clipped.geoms) if hasattr(clipped,'geoms') else [clipped]
+    for i,part in enumerate(parts):
+        if part.geom_type=='LineString' and part.length>.1:
+            marking(name+' centerline'+(' part '+str(i+1) if len(parts)>1 else ''),list(part.coords),1)
 
 # Holding bars and runway lead-offs use DSF .lin overlays, explicitly draped
 # over the pavement, including runway surfaces. Do not duplicate them in apt.dat.
 hold_count=len(holds)
 
-# General aviation parking observed on the two tie-down aprons.
+# FBO positions are explicitly unmarked simulator starts, not invented stands.
+# The old first position intersected the visible building footprint.
 parking=[]
-for name,x,y,heading in [
- ('West apron 1',721,370,240),('West apron 2',729,382,240),('West apron 3',738,393,240),
- ('East apron 1',846,278,240),('East apron 2',860,270,240),('East apron 3',874,262,240),
- ('East apron 4',892,278,150),('East apron 5',900,292,150),('East apron 6',908,306,150),
- ('East apron 7',889,326,60),('East apron 8',875,334,60),('East apron 9',861,342,60),
-]:
-    p=metric((x,y))
-    assert pavement.buffer(2).covers(Point(p)),name+' outside apron'
-    assert all(Point(p).distance(r)>w/2+25 for _,_,r,w in rwylines),name+' too close to runway'
-    out += [f'1300 {coord(p)} {heading} tie_down props {name}','1301 A general_aviation']
-    # Nose direction is true heading; short lead-in guides remain on pavement.
-    dx=math.sin(math.radians(heading)); dy=math.cos(math.radians(heading))
-    lead=[(p[0]-dx*9,p[1]-dy*9),(p[0]+dx*3,p[1]+dy*3)]
-    if pavement.buffer(.5).covers(LineString(lead)): marking(name+' guide',lead,1)
-    parking.append((name,p,heading))
+for stand in network_trace['fbo_parking']:
+    lon,lat=stand['reference_center_lon_lat'];p=fromll(lat,lon);heading=stand['heading_true_deg']
+    assert pavement.covers(Point(p)),stand['name']+' outside apron'
+    out += [f"1300 {coord(p)} {heading:.2f} tie_down props {stand['name']}",'1301 A general_aviation']
+    parking.append((stand['name'],p,heading))
+
+# Replace generic east-apron guides with the geographically registered paint.
+# The internal U guide has two open ends in the reference; do not invent links.
+east_apron_markings=[]
+for feature in east_apron_trace['markings']:
+    pts=[fromll(lat,lon) for lon,lat in feature['coordinates_lon_lat']]
+    assert pavement.buffer(.2).covers(LineString(pts)), feature['id']+' leaves pavement'
+    marking(feature['name'],pts,feature['style'])
+    east_apron_markings.append((feature['id'],LineString(pts)))
+for stand in east_apron_trace['parking']:
+    lon,lat=stand['reference_center_lon_lat']; p=fromll(lat,lon)
+    assert pavement.covers(Point(p)), stand['id']+' outside apron'
+    heading=stand['heading_true_deg']
+    out += [f"1300 {coord(p)} {heading:.2f} tie_down props {stand['name']}", '1301 A general_aviation']
+    parking.append((stand['name'],p,heading))
 
 # Explicit fixtures replace apt.dat light strings, giving deterministic spacing.
+# Fixtures must follow the corrected taxiway pavement. The same fixture asset,
+# emission, spacing targets and clearance checks are retained. Runtime review
+# remains pending for these revised locations.
 lights,light_audit=fixed_lights(paths,pavement,rwylines,aprons,parking,holds)
 light_setback=2.0
 
@@ -169,7 +204,8 @@ signs=[]
 for hold in holds:
     px,py=hold['center'];dx,dy=hold['inward']; sign_point=None
     for side in (1,-1):
-        for distance in (hold['width']/2+3,hold['width']/2+5,hold['width']/2+8):
+        for distance in (hold['width']/2+3,hold['width']/2+5,hold['width']/2+8,
+                         hold['width']/2+12,hold['width']/2+16):
             candidate=Point(px-dy*distance*side,py+dx*distance*side)
             if candidate.distance(pavement)>=1.5 and all(candidate.distance(Point(p))>3 for p in lights):
                 sign_point=candidate.coords[0];break
@@ -221,15 +257,18 @@ result=subprocess.run([str(dsf_tool),'--text2dsf',str(dsf_text),str(dsf_path)],c
 assert result.returncode==0, result.stdout+'\n'+result.stderr
 report={'runways':[{'ends':a+'/'+b,'length_m':round(r.length,2),'width_m':w} for a,b,r,w in rwylines],
  'taxiway_widths_ft':{n:w/.3048 for n,_,w in paths},'parking_positions':len(parking),'holding_position_markings':hold_count,
- 'version':'0.2.0','runway_exit_guides':len(curves),'holding_signs':len(signs),'fixture_audit':light_audit,
+ 'version':'0.3.0-candidate','runway_exit_guides':len(curves),'holding_signs':len(signs),'fixture_audit':light_audit,
+ 'east_apron':{'parking_positions':len(east_apron_trace['parking']),
+   'T_markings':len(east_apron_trace['parking']),'internal_taxi_guides':1,
+   'source_file':'source/x07-east-apron-trace.json','runtime_verified':False},
  'runway_connection_branches':len(encounters),'missing_connections':0,
  'pavement_valid':pavement.is_valid,'pavement_components':len(polys),'edge_light_setback_m':light_setback,
  'edge_lights_exclude_aprons_and_parking':True,'runtime_verified':False,
  'lower_overlay_exclusions':['objects','lines','polygons','strings'],
- 'source':'Gateway #66839, FAA NASR 2026-11-26, Esri World Imagery and 2023 airport plan',
+ 'source':'Gateway #66839, FAA NASR 2026-11-26, Google Earth Pro native/registered overhead traces, earlier Esri reference and 2023 airport plan',
  'limits':'Aerial digitization, not a surveyed replica. Existing hangar/FBO object placements preserved. No real-world navigation use.'}
 (STAGE/'LOCAL_UPDATE.json').write_text(json.dumps(report,indent=2))
-(STAGE/'README_LOCAL_UPDATE.txt').write_text('Local X07 layout update.\nTaxiways and aprons traced from georeferenced Esri reference imagery; A/B widths from airport plan.\nRunway endpoints and dimensions from FAA NASR 2026-11-26.\nOriginal Gateway #66839 hangar/FBO/fuel objects preserved for AEP replacement.\nNot an official Gateway release or surveyed airport reconstruction.\n',encoding='utf-8')
+(STAGE/'README_LOCAL_UPDATE.txt').write_text('Local X07 0.3.0 candidate.\nParking, internal apron guide, taxiway paint and holding locations traced in Google Earth Pro.\nRunway endpoints and dimensions from FAA NASR 2026-11-26.\nOriginal Gateway #66839 hangar/FBO/fuel objects preserved for AEP replacement.\nSimulator flight/taxi test pending with the user; prior 0.2 runtime checks do not verify this candidate.\nNot an official Gateway release or surveyed airport reconstruction.\n',encoding='utf-8')
 
 (STAGE/'verification.json').write_text(json.dumps(report,indent=2))
 for document in ('README.md','CHANGELOG.md'):

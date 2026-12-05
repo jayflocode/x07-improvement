@@ -1,0 +1,11 @@
+{
+  "dsf_round_trip": "passed",
+  "retained_objects": 5,
+  "fixed_lights": 182,
+  "lead_off_guides": 0,
+  "holding_bars": 11,
+  "holding_signs": 11,
+  "coordinates_checked": 198,
+  "maximum_compiled_coordinate_error_m": 0.067,
+  "minimum_compiled_fixture_spacing_m": 8.123
+}

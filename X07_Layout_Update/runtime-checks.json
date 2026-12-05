@@ -1,27 +1,6 @@
 {
-  "version": "0.2.0",
-  "checked_date": "2026-12-02",
-  "simulator": "X-Plane 12.4.4, Windows",
-  "airport": "X07",
-  "aep_version": "2.0.20",
-  "loaded_successfully": true,
-  "daytime_exit_guides_and_holding_bars_rendered": true,
-  "night_blue_fixture_emission_observed": true,
-  "outdated_aep_pavement_removed_after_reload": true,
-  "aep_library_package_remained_enabled": true,
-  "system_date_time_mode_restored": true,
-  "flight_left_paused": true,
-  "visual_review_scope": [
-    "Runway/taxiway crossing area and adjacent aprons from overhead",
-    "Runway 06/24 midfield connector: old parallel pavement strip absent",
-    "Blue edge lights on straight taxiway sections and the curved connector at night"
-  ],
-  "not_completed": [
-    "An aircraft taxi test through every parking position and turn",
-    "WorldEditor validation/export",
-    "Survey-grade confirmation of each holding position, sign and light"
-  ],
-  "note": "LOCAL_UPDATE.json and verification.json are build-time reports. This file records the separate sample visual review; it does not certify every aircraft clearance or every real-world detail.",
-  "dsf_sha256": "53ef8bb937dcbb69d696b0d258626191e541c17a5b27569c6631da1f66ebc608",
-  "apt_sha256": "20489412380d392470aee0ea048f20b1bd3e00b6efad1f9b1783d9ff59428906"
+  "version": "0.3.0-candidate",
+  "status": "pending user test pilot",
+  "simulator_launched_by_engineer": false,
+  "prior_0_2_checks_apply": false
 }

@@ -1,5 +1,16 @@
 # Improvements
 
+## 0.3.0 candidate - December 4, 2026
+
+- Replaced east-apron parking and internal guide with native-registered traces.
+- Retraced taxiway/connector paint and 11 observed holding patterns.
+- Added the northern B runway connector; removed unsupported automatic paint.
+- Relocated unmarked FBO starts and checked small-GA footprints.
+- Updated 182 fixture positions; night regression remains pending.
+- Added reference inventory, footprint and compiled-coordinate acceptance checks.
+- User is the test pilot; no simulator acceptance is claimed for this candidate.
+
+
 ## 0.2.0 - December 2, 2026
 
 - Added the missing wider B4 connection from runway 17/35 to Taxiway B.

@@ -1,0 +1,5 @@
+{
+  "apt_line_count": 40,
+  "same_style_partial_overlaps_over_20cm": [],
+  "limits": "Exact shared segments only; near-parallel doubles require reference/visual review."
+}
